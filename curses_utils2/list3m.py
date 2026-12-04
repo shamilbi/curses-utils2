@@ -20,10 +20,10 @@ class List3m(List3v2):
         **kwargs,
     ):
         super().__init__(proto, **kwargs)
-        self.proto: List3mProto = proto
+        self.proto2: List3mProto = proto
 
     def move_up(self, i: int):
-        if not self.proto.record_move_up(i):
+        if not self.proto2.record_move_up(i):
             return
         if self.idx > 0:
             self.idx -= 1
@@ -34,7 +34,7 @@ class List3m(List3v2):
     def move_down(self, i: int):
         if not self.win:
             return
-        if not self.proto.record_move_down(i):
+        if not self.proto2.record_move_down(i):
             return
         len_ = self.proto.records_len()
         rows, _ = self.win.getmaxyx()
