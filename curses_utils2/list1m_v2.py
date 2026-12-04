@@ -22,10 +22,10 @@ class List1mV2(ListV2):
         current_color: int = curses.A_BOLD,
     ):
         super().__init__(proto, current_color)
-        self.proto: List1mProto = proto
+        self.proto2: List1mProto = proto
 
     def move_up(self, i: int):
-        if not self.proto.record_move_up(i):
+        if not self.proto2.record_move_up(i):
             return
         if self.idx > 0:
             self.idx -= 1
@@ -36,7 +36,7 @@ class List1mV2(ListV2):
     def move_down(self, i: int):
         if not self.win:
             return
-        if not self.proto.record_move_down(i):
+        if not self.proto2.record_move_down(i):
             return
         len_ = self.proto.records_len()
         rows, _ = self.win.getmaxyx()
