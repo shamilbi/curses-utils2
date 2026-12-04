@@ -34,7 +34,7 @@ class AppSwitchProto(Protocol):
     screen: curses.window
 
     @contextmanager
-    def escape2terminal(self):
+    def escape2terminal(self) -> Generator[None]:
         pass
 
     def input_search(self, prompt: str) -> tuple[bool, str]:  # ok, search str
